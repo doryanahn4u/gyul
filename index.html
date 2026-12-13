@@ -272,12 +272,13 @@ textarea{resize:vertical;min-height:70px}
   <h2>주문서가 완성되었습니다</h2>
   <p class="sub" style="margin:6px 0 0">아래 버튼을 누르면 문자 앱이 열립니다. 전송을 눌러야 주문이 접수됩니다.</p>
   <div class="to">배송자(농장주): <b id="farmerShow"></b></div>
-  <div class="to">판매대행: <b>Dr. Doryan 010-2393-0088</b></div>
+  <div class="to">판매대행: <b>Dr. Doryan 010-2393-0088</b> <span class="sub">(주문 내용 자동 전달)</span></div>
   <p class="sub" style="margin:6px 0 0">보낸 문자는 문자 앱에 남아 주문 확인용으로 쓰실 수 있습니다. 접수 안내 문자는 확인 뒤 보내 드립니다.</p>
   <div class="msg" id="orderMsg"></div>
   <div class="stack">
-    <a class="btn" id="sendOrder" href="#order">농장주와 Dr. Doryan에게 주문 문자 보내기</a>
+    <a class="btn" id="sendOrder" href="#order">농장주에게 주문 문자 보내기</a>
     <button class="btn ghost" id="copyOrder" type="button">주문 내용 복사 (문자 앱이 안 열릴 때)</button>
+    <button class="btn ghost" id="copyPhone" type="button">농장주 번호 복사</button>
     <button class="btn ghost copyAcct" type="button">입금 계좌 복사</button>
     <button class="btn ghost" id="editOrder" type="button">주문서 고치기</button>
   </div>
@@ -383,7 +384,8 @@ function smsUrl(nums, body){
   const list = nums.map(digits).filter(Boolean);
   const enc = encodeURIComponent(body);
   const ios = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
-  if (ios) return list.length > 1 ? "sms:/open?addresses=" + list.join(",") + "&body=" + enc : "sms:" + list[0] + "&body=" + enc;
+  if (list.length === 1) return "sms:" + list[0] + "?&body=" + enc;  // 아이폰과 안드로이드 공통 형식
+  if (ios) return "sms://open?addresses=" + list.join(",") + "&body=" + enc;
   return "sms:" + list.join(",") + "?body=" + enc;
 }
 function el(tag, attrs, kids){
@@ -501,11 +503,12 @@ $("orderForm").addEventListener("submit", e => {
   lastText = orderText(o);
   $("orderMsg").textContent = lastText;
   recordOrder(o);
-  $("sendOrder").href = smsUrl([CFG.farmerPhone, CFG.adminPhone], lastText);
+  $("sendOrder").href = smsUrl([CFG.farmerPhone], lastText);
   $("orderForm").hidden = true; $("doneBox").hidden = false;
   try { $("doneBox").scrollIntoView({ behavior: "smooth", block: "start" }); } catch(e){}
 });
 $("copyOrder").onclick = () => copy(lastText, "주문 내용을 복사했습니다. " + CFG.farmerPhone + " 번호로 문자를 보내 주세요");
+$("copyPhone").onclick = () => copy(CFG.farmerPhone, "농장주 번호를 복사했습니다");
 $("editOrder").onclick = () => { $("doneBox").hidden = true; $("orderForm").hidden = false; };
 
 // ----- 장부 -----
