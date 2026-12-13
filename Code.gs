@@ -1,9 +1,10 @@
 // 귤 주문 기록용 Google Apps Script
-// 사용법: Google 스프레드시트 > 확장 프로그램 > Apps Script 에 이 코드를 붙여 넣고
+// 사용법: script.google.com 에서 새 프로젝트에 이 코드를 붙여 넣고
 // 배포 > 새 배포 > 유형 "웹 앱", 실행 계정 "나", 액세스 권한 "모든 사용자"로 배포합니다.
 // 배포 후 나오는 웹 앱 URL을 index.html 의 recordUrl 에 넣습니다.
 
-var NOTIFY_EMAILS = ""; // 주문이 들어올 때 메일로도 받으려면 주소를 적습니다. 예: "a@example.com,b@example.com"
+var SHEET_ID = "13Vy_J2MoiLhsieKvvAKEgM1sexkYUgqHqHu45Kfd5eM"; // 귤 주문 장부 스프레드시트
+var NOTIFY_EMAILS = "doryan.iro@gmail.com"; // 주문이 들어올 때 메일로도 받으려면 주소를 적습니다. 예: "a@example.com,b@example.com"
 var HEADERS = ["기록 시각", "주문번호", "상자 수", "금액", "주문자", "주문자 연락처", "입금자명", "받는 분", "받는 분 연락처", "주소", "메모", "진행 상태"];
 
 function doPost(e) {
@@ -15,7 +16,7 @@ function doPost(e) {
     var id = clip(o.id, 20);
     if (!/^G\d{4}-\d{4}$/.test(id)) return out("bad id");
     var qty = Math.max(1, Math.min(99, parseInt(o.qty, 10) || 1));
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var ss = SpreadsheetApp.openById(SHEET_ID);
     var sh = ss.getSheetByName("주문") || ss.insertSheet("주문");
     if (sh.getLastRow() === 0) sh.appendRow(HEADERS);
     var row = [new Date(), id, qty, qty * 25000, clip(o.oName, 40), clip(o.oPhone, 20), clip(o.payer, 40),

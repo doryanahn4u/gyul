@@ -53,11 +53,13 @@ h1,h2,h3{margin:0;line-height:1.3}
 <!-- ===== 홈 ===== -->
 <section id="view-home">
 <style>
-.hero{background:linear-gradient(135deg,#ffb347,#f07d00);color:#2a1505;border-radius:22px;padding:28px 22px;margin-top:14px;display:grid;gap:18px;align-items:center}
+.hero{position:relative;background:linear-gradient(180deg,rgba(28,14,0,.38),rgba(28,14,0,.78)),url(hero.jpg) center/cover #7a3d00;color:#fff;border-radius:22px;padding:120px 22px 30px;margin-top:14px;overflow:hidden}
+.hero .cap{position:absolute;right:10px;top:10px;font-size:11px;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:999px}
+.hero p{text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.hero h1{text-shadow:0 2px 8px rgba(0,0,0,.55)}
 .hero h1{font-size:30px}
 .hero p{margin:8px 0 0;font-size:16px}
-.hero .btn{background:#2a1505;color:#fff;max-width:280px;margin-top:16px}
-.hero svg{width:150px;height:150px;justify-self:center}
+.hero .btn{background:#f07d00;color:#fff;max-width:280px;margin-top:16px}
 .pts{display:grid;gap:10px;grid-template-columns:repeat(3,1fr);margin-top:14px}
 .pts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 8px;text-align:center;font-size:14px}
 .pts b{display:block;font-size:17px;color:var(--acc)}
@@ -67,9 +69,9 @@ h1,h2,h3{margin:0;line-height:1.3}
 .acct{margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .acct strong{font-size:18px;word-break:break-all}
 .feat{display:flex;gap:14px;align-items:center}
-.feat svg{flex:none;width:84px;height:84px}
+.feat img{flex:none;width:96px;height:96px;border-radius:14px;object-fit:cover}
 .feat .p{font-size:22px;font-weight:800;color:var(--acc)}
-@media (min-width:720px){.hero{grid-template-columns:1fr auto;padding:44px 40px}.hero h1{font-size:40px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+@media (min-width:720px){.hero{padding:170px 44px 48px;background:linear-gradient(90deg,rgba(28,14,0,.8),rgba(28,14,0,.15) 70%),url(hero.jpg) center/cover #7a3d00}.story{grid-template-columns:1fr 1fr}.hero h1{font-size:40px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
 </style>
 <div class="hero">
   <div>
@@ -78,19 +80,39 @@ h1,h2,h3{margin:0;line-height:1.3}
     <p>제주에서 바로 보냅니다. 10kg 한 상자 25,000원, 가입 없이 1분이면 주문합니다.</p>
     <a class="btn" href="#order">지금 주문하기</a>
   </div>
-  <svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="62" cy="98" r="44" fill="#ff9a1f"/><circle cx="110" cy="104" r="36" fill="#ffa83a"/><circle cx="48" cy="84" r="10" fill="#ffd08a" opacity=".7"/><path d="M62 56c3-14 18-20 30-15-3 14-16 20-30 15z" fill="#3f7d3a"/><path d="M62 58V46" stroke="#5a3d1e" stroke-width="4" stroke-linecap="round"/></svg>
+  <span class="cap">연출 이미지</span>
 </div>
 <div class="pts">
   <div><b>산지 직송</b>농장에서 택배로</div>
   <div><b>간편 주문</b>가입, 앱 설치 없음</div>
   <div><b>문자 안내</b>입금, 발송, 송장</div>
 </div>
+<style>
+.story{display:grid;gap:0;margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.story img{width:100%;height:100%;max-height:420px;object-fit:cover;object-position:50% 30%;display:block}
+.story .txt{padding:22px;align-self:center}
+.story h2{font-size:22px}
+.strip{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.strip img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block}
+</style>
+<div class="story">
+  <img src="harvest.jpg" alt="귤나무에서 귤을 따는 수확 모습" width="864" height="1152" loading="lazy">
+  <div class="txt">
+    <span class="chip">서귀포 표선면</span>
+    <h2 style="margin-top:8px">나무에서 익은 귤을 직접 따서 보냅니다</h2>
+    <p style="margin:10px 0 0">돌담 안 귤밭에서 손으로 하나씩 땁니다. 주문을 확인하면 골라 담아 택배로 보내 드립니다.</p>
+    <div class="strip">
+      <img src="crates.jpg" alt="수확해 노란 상자에 담은 귤" loading="lazy">
+      <img src="fruit.jpg" alt="가지에 달린 채 딴 귤 세 개" loading="lazy">
+    </div>
+  </div>
+</div>
 <div class="two">
   <div class="card">
     <h2>대표 상품</h2>
     <a href="#product-10kg" style="text-decoration:none;color:inherit">
       <div class="feat" style="margin-top:12px">
-        <svg viewBox="0 0 80 80" aria-hidden="true"><rect x="8" y="30" width="64" height="40" rx="6" fill="#d9a05b"/><circle cx="26" cy="30" r="12" fill="#f58a0b"/><circle cx="44" cy="26" r="13" fill="#ff9a1f"/><circle cx="60" cy="31" r="11" fill="#f58a0b"/><rect x="8" y="34" width="64" height="36" rx="6" fill="#c98f4c"/></svg>
+        <img src="crates.jpg" alt="수확한 귤 상자" loading="lazy">
         <div><b>제주 귤 10kg 한 상자</b><div class="p">25,000원</div><span class="sub">자세히 보기</span></div>
       </div>
     </a>
@@ -115,7 +137,8 @@ h1,h2,h3{margin:0;line-height:1.3}
 <style>
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin-top:14px}
 .pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-decoration:none;color:inherit;display:block}
-.pcard .pic{background:var(--soft);display:grid;place-items:center;height:150px}
+.pcard .pic{background:var(--soft);display:grid;place-items:center;height:190px;overflow:hidden}
+.pcard .pic img{width:100%;height:100%;object-fit:cover}
 .pcard .pic svg{width:110px;height:110px}
 .pcard .body{padding:14px}
 .pcard .p{font-size:20px;font-weight:800;color:var(--acc)}
@@ -129,8 +152,13 @@ h1,h2,h3{margin:0;line-height:1.3}
 <section id="view-product-10kg" hidden>
 <style>
 .detail{display:grid;gap:14px;margin-top:14px}
-.dpic{background:linear-gradient(135deg,#ffe2b3,#ffc56b);border-radius:22px;display:grid;place-items:center;min-height:220px}
-.dpic svg{width:180px;height:180px}
+.gal{position:relative;min-width:0}
+.gal-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:22px;scrollbar-width:none}
+.gal-track::-webkit-scrollbar{display:none}
+.gal-track img{flex:0 0 100%;min-width:0;width:100%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:start}
+.gal button{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:20px;cursor:pointer}
+.gal .prev{left:8px}.gal .next{right:8px}
+.detail>*{min-width:0}
 .dprice{font-size:32px;font-weight:800;color:var(--acc)}
 .spec{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
 .spec th{text-align:left;color:var(--sub);font-weight:400;width:90px;padding:8px 0;border-top:1px solid var(--line);vertical-align:top}
@@ -147,7 +175,15 @@ h1,h2,h3{margin:0;line-height:1.3}
 </style>
 <p class="sub" style="margin:14px 0 0"><a href="#products" style="color:inherit">상품</a> / 제주 귤 10kg</p>
 <div class="detail">
-  <div class="dpic"><svg viewBox="0 0 160 160" aria-hidden="true"><rect x="20" y="70" width="120" height="70" rx="10" fill="#c98f4c"/><circle cx="50" cy="66" r="24" fill="#f58a0b"/><circle cx="84" cy="58" r="26" fill="#ff9a1f"/><circle cx="116" cy="68" r="22" fill="#f58a0b"/><rect x="20" y="78" width="120" height="62" rx="10" fill="#d9a05b"/><text x="80" y="118" text-anchor="middle" font-size="20" font-weight="800" fill="#5a3d1e">10kg</text></svg></div>
+  <div class="gal" id="gal">
+    <div class="gal-track" id="galTrack" tabindex="0" aria-label="상품 사진">
+      <img src="crates.jpg" alt="수확해 노란 상자에 담은 귤">
+      <img src="fruit.jpg" alt="가지에 달린 채 딴 귤 세 개" loading="lazy">
+      <img src="harvest.jpg" alt="귤나무에서 귤을 따는 수확 모습" loading="lazy" style="object-position:50% 30%">
+    </div>
+    <button type="button" class="prev" id="galPrev" aria-label="이전 사진">‹</button>
+    <button type="button" class="next" id="galNext" aria-label="다음 사진">›</button>
+  </div>
   <div>
     <div class="card" style="margin-top:0">
       <span class="chip">산지 직송</span>
@@ -174,7 +210,7 @@ h1,h2,h3{margin:0;line-height:1.3}
       <ul class="info">
         <li>상자를 열어 무른 귤부터 먼저 드세요.</li>
         <li>서늘하고 바람이 통하는 곳에 두면 오래 갑니다.</li>
-        <li>귤은 자연 상품이라 크기와 모양이 조금씩 다릅니다.</li>
+        <li>귤은 자연 상품이라 크기와 모양이 조금씩 다르고 껍질에 자국이 있을 수 있습니다.</li>
       </ul>
     </div>
   </div>
@@ -325,7 +361,7 @@ const CFG = {
   recordUrl: ""  // 주문 기록용 Google Apps Script 주소. 비워 두면 서버 기록을 하지 않습니다.
 };
 const PRODUCTS = [
-  { id: "10kg", name: "제주 귤 10kg 한 상자", price: 25000, href: "#product-10kg", note: "산지 직송" },
+  { id: "10kg", name: "제주 귤 10kg 한 상자", price: 25000, href: "#product-10kg", note: "산지 직송", img: "crates.jpg" },
   { id: "soon1", name: "제주 귤 5kg 한 상자", price: null, note: "준비 중" },
   { id: "soon2", name: "선물용 상자", price: null, note: "준비 중" }
 ];
@@ -384,7 +420,7 @@ all(".copyAcct").forEach(b => b.onclick = () => copy(acctLine + " " + CFG.holder
 // ----- 상품 목록 -----
 PRODUCTS.forEach(p => {
   const pic = el("div", { class: "pic" });
-  pic.innerHTML = '<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="46" r="28" fill="#f58a0b"/><circle cx="31" cy="38" r="7" fill="#ffb347" opacity=".7"/><path d="M40 20c2-9 12-13 20-10-2 9-11 13-20 10z" fill="#3f7d3a"/></svg>';
+  if (p.img) pic.appendChild(el("img", { src: p.img, alt: p.name, loading: "lazy" })); else pic.innerHTML = '<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="46" r="28" fill="#f58a0b"/><circle cx="31" cy="38" r="7" fill="#ffb347" opacity=".7"/><path d="M40 20c2-9 12-13 20-10-2 9-11 13-20 10z" fill="#3f7d3a"/></svg>';
   const body = el("div", { class: "body" }, [
     el("span", { class: "chip", text: p.note }),
     el("h3", { text: p.name, style: "margin-top:6px;font-size:17px" }),
@@ -543,6 +579,11 @@ function renderLedger(){
     ]));
   });
 }
+(function(){
+  const t = $("galTrack"); const go = d => t.scrollBy({ left: d * t.clientWidth, behavior: "smooth" });
+  $("galPrev").onclick = () => go(-1); $("galNext").onclick = () => go(1);
+  t.addEventListener("keydown", e => { if (e.key === "ArrowLeft") go(-1); if (e.key === "ArrowRight") go(1); });
+})();
 showQty(); renderMine(); route();
 </script>
 </body>
