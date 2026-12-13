@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Doryan의 연결: 새먹는 나무에서 딴 귤</title>
+<meta name="claude:search" content="Dr. Doryan의 연결, 새먹는 나무에서 딴 귤, 제주 귤 직거래 쇼핑 페이지(JEJU GUL). 메인 홈, 상품 목록, 상품 상세, 주문서 화면이 있고 귤 10kg 한 상자를 25,000원에 주문한다. 고객은 계좌번호를 보고 주문서를 입력한 뒤 문자 앱으로 농장주에게 주문 내용을 보낸다. 배송자와 관리자는 받은 주문 문자를 붙여 넣어 주문 장부를 만들고 입금 확인, 발송, 배송 완료 안내 문자를 보낸다. 주황색 모바일 우선 디자인의 감귤 주문서, 택배 주문 관리 도구.">
+<style>
+/* 디자인 시스템: 색, 글자, 간격, 공통 부품 */
+:root{--bg:#fff8ef;--card:#ffffff;--ink:#2a1d10;--sub:#7a6753;--line:#ecdcc6;--acc:#f07d00;--acc-ink:#ffffff;--soft:#fff0d9;--leaf:#3f7d3a;--warn:#b3261e;--r:16px}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1510;--card:#261e17;--ink:#f6ecdf;--sub:#b9a58f;--line:#3d3126;--acc:#ff9a2e;--acc-ink:#1b1510;--soft:#34281b;--leaf:#8fca86;--warn:#ff8a80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:960px;margin:0 auto;padding:12px 16px 110px}
+.narrow{max-width:560px;margin-left:auto;margin-right:auto}
+h1,h2,h3{margin:0;line-height:1.3}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-top:14px}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px 16px;font:inherit;font-weight:700;text-align:center;text-decoration:none;cursor:pointer;background:var(--acc);color:var(--acc-ink)}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.btn.small{display:inline-block;width:auto;padding:8px 12px;font-size:14px;border-radius:10px}
+.sub{color:var(--sub);font-size:14px}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--acc)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
+.top-in{max-width:960px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:.02em;font-size:17px;white-space:nowrap}
+.brand svg{width:28px;height:28px}
+.nav{margin-left:auto;display:flex;gap:4px}
+.nav a{padding:8px 10px;border-radius:10px;text-decoration:none;color:var(--sub);font-weight:700;font-size:15px}
+.nav a.on{background:var(--soft);color:var(--ink)}
+.sample{margin-top:10px;padding:8px 12px;border-radius:10px;border:1px dashed var(--acc);font-size:13px;color:var(--sub)}
+</style>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#home"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="46" r="28" fill="#f58a0b"/><path d="M40 20c2-9 12-13 20-10-2 9-11 13-20 10z" fill="#3f7d3a"/></svg>Dr. Doryan의 연결</a>
+    <nav class="nav" aria-label="메뉴">
+      <a href="#home" data-nav="home">홈</a>
+      <a href="#products" data-nav="products">상품</a>
+      <a href="#order" data-nav="order">주문</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="sample" id="sampleNote" hidden>예시 정보 표시 중: 농장 이름, 계좌번호, 농장주 연락처는 실제 정보로 교체해야 합니다.</div>
+
+<!-- ===== 홈 ===== -->
+<section id="view-home">
+<style>
+.hero{background:linear-gradient(135deg,#ffb347,#f07d00);color:#2a1505;border-radius:22px;padding:28px 22px;margin-top:14px;display:grid;gap:18px;align-items:center}
+.hero h1{font-size:30px}
+.hero p{margin:8px 0 0;font-size:16px}
+.hero .btn{background:#2a1505;color:#fff;max-width:280px;margin-top:16px}
+.hero svg{width:150px;height:150px;justify-self:center}
+.pts{display:grid;gap:10px;grid-template-columns:repeat(3,1fr);margin-top:14px}
+.pts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 8px;text-align:center;font-size:14px}
+.pts b{display:block;font-size:17px;color:var(--acc)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:13px;margin-top:12px}
+.steps div{background:var(--soft);border-radius:12px;padding:10px 4px}
+.steps b{display:block;font-size:18px;color:var(--acc)}
+.acct{margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.acct strong{font-size:18px;word-break:break-all}
+.feat{display:flex;gap:14px;align-items:center}
+.feat svg{flex:none;width:84px;height:84px}
+.feat .p{font-size:22px;font-weight:800;color:var(--acc)}
+@media (min-width:720px){.hero{grid-template-columns:1fr auto;padding:44px 40px}.hero h1{font-size:40px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+</style>
+<div class="hero">
+  <div>
+    <div style="font-weight:700" id="farmName"></div>
+    <h1>새먹는 나무에서 딴 귤</h1>
+    <p>제주에서 바로 보냅니다. 10kg 한 상자 25,000원, 가입 없이 1분이면 주문합니다.</p>
+    <a class="btn" href="#order">지금 주문하기</a>
+  </div>
+  <svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="62" cy="98" r="44" fill="#ff9a1f"/><circle cx="110" cy="104" r="36" fill="#ffa83a"/><circle cx="48" cy="84" r="10" fill="#ffd08a" opacity=".7"/><path d="M62 56c3-14 18-20 30-15-3 14-16 20-30 15z" fill="#3f7d3a"/><path d="M62 58V46" stroke="#5a3d1e" stroke-width="4" stroke-linecap="round"/></svg>
+</div>
+<div class="pts">
+  <div><b>산지 직송</b>농장에서 택배로</div>
+  <div><b>간편 주문</b>가입, 앱 설치 없음</div>
+  <div><b>문자 안내</b>입금, 발송, 송장</div>
+</div>
+<div class="two">
+  <div class="card">
+    <h2>대표 상품</h2>
+    <a href="#product-10kg" style="text-decoration:none;color:inherit">
+      <div class="feat" style="margin-top:12px">
+        <svg viewBox="0 0 80 80" aria-hidden="true"><rect x="8" y="30" width="64" height="40" rx="6" fill="#d9a05b"/><circle cx="26" cy="30" r="12" fill="#f58a0b"/><circle cx="44" cy="26" r="13" fill="#ff9a1f"/><circle cx="60" cy="31" r="11" fill="#f58a0b"/><rect x="8" y="34" width="64" height="36" rx="6" fill="#c98f4c"/></svg>
+        <div><b>제주 귤 10kg 한 상자</b><div class="p">25,000원</div><span class="sub">자세히 보기</span></div>
+      </div>
+    </a>
+  </div>
+  <div class="card">
+    <h2>주문 방법</h2>
+    <div class="steps">
+      <div><b>1</b>주문서 작성</div>
+      <div><b>2</b>주문 문자 보내기</div>
+      <div><b>3</b>계좌로 입금</div>
+    </div>
+    <div class="acct">
+      <div><div class="sub">입금 계좌</div><strong class="acctText"></strong><div class="sub acctHolder"></div></div>
+      <button class="btn small ghost copyAcct" type="button">계좌 복사</button>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===== 상품 목록 ===== -->
+<section id="view-products" hidden>
+<style>
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin-top:14px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-decoration:none;color:inherit;display:block}
+.pcard .pic{background:var(--soft);display:grid;place-items:center;height:150px}
+.pcard .pic svg{width:110px;height:110px}
+.pcard .body{padding:14px}
+.pcard .p{font-size:20px;font-weight:800;color:var(--acc)}
+.pcard.off{opacity:.6}
+</style>
+<h1 style="margin-top:18px;font-size:24px">상품</h1>
+<div class="grid" id="productGrid"></div>
+</section>
+
+<!-- ===== 상품 상세 ===== -->
+<section id="view-product-10kg" hidden>
+<style>
+.detail{display:grid;gap:14px;margin-top:14px}
+.dpic{background:linear-gradient(135deg,#ffe2b3,#ffc56b);border-radius:22px;display:grid;place-items:center;min-height:220px}
+.dpic svg{width:180px;height:180px}
+.dprice{font-size:32px;font-weight:800;color:var(--acc)}
+.spec{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+.spec th{text-align:left;color:var(--sub);font-weight:400;width:90px;padding:8px 0;border-top:1px solid var(--line);vertical-align:top}
+.spec td{padding:8px 0;border-top:1px solid var(--line)}
+.info{margin:10px 0 0;padding:0;list-style:none;font-size:15px}
+.info li{padding:6px 0 6px 20px;position:relative}
+.info li::before{content:"";position:absolute;left:4px;top:16px;width:7px;height:7px;border-radius:50%;background:var(--leaf)}
+.qty{display:flex;align-items:center;gap:12px}
+.qty button{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:22px;font-weight:700;cursor:pointer}
+.qty output{font-size:20px;font-weight:700;min-width:64px;text-align:center}
+.total{margin-left:auto;text-align:right}
+.total b{font-size:20px;color:var(--acc)}
+@media (min-width:720px){.detail{grid-template-columns:1fr 1fr;align-items:start}}
+</style>
+<p class="sub" style="margin:14px 0 0"><a href="#products" style="color:inherit">상품</a> / 제주 귤 10kg</p>
+<div class="detail">
+  <div class="dpic"><svg viewBox="0 0 160 160" aria-hidden="true"><rect x="20" y="70" width="120" height="70" rx="10" fill="#c98f4c"/><circle cx="50" cy="66" r="24" fill="#f58a0b"/><circle cx="84" cy="58" r="26" fill="#ff9a1f"/><circle cx="116" cy="68" r="22" fill="#f58a0b"/><rect x="20" y="78" width="120" height="62" rx="10" fill="#d9a05b"/><text x="80" y="118" text-anchor="middle" font-size="20" font-weight="800" fill="#5a3d1e">10kg</text></svg></div>
+  <div>
+    <div class="card" style="margin-top:0">
+      <span class="chip">산지 직송</span>
+      <h1 style="font-size:24px;margin-top:8px">제주 귤 10kg 한 상자</h1>
+      <div class="dprice">25,000원</div>
+      <table class="spec">
+        <tr><th>중량</th><td>10kg 한 상자</td></tr>
+        <tr><th>배송</th><td>주문 확인 뒤 농장에서 택배 발송</td></tr>
+        <tr><th>결제</th><td>계좌 이체</td></tr>
+        <tr><th>안내</th><td>입금 확인, 발송, 송장번호를 문자로 안내</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="qty">
+        <button type="button" class="qMinus" aria-label="한 상자 줄이기">−</button>
+        <output class="qOut">1상자</output>
+        <button type="button" class="qPlus" aria-label="한 상자 늘리기">+</button>
+        <div class="total"><div class="sub">합계</div><b class="totalOut">25,000원</b></div>
+      </div>
+      <a class="btn" href="#order" style="margin-top:14px">이 수량으로 주문하기</a>
+    </div>
+    <div class="card">
+      <h2 style="font-size:17px">받으신 뒤에는</h2>
+      <ul class="info">
+        <li>상자를 열어 무른 귤부터 먼저 드세요.</li>
+        <li>서늘하고 바람이 통하는 곳에 두면 오래 갑니다.</li>
+        <li>귤은 자연 상품이라 크기와 모양이 조금씩 다릅니다.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===== 주문 ===== -->
+<section id="view-order" class="narrow" hidden>
+<style>
+form h2{font-size:17px;margin:18px 0 8px}
+form h2:first-child{margin-top:0}
+form h2 small{font-weight:400;color:var(--sub);font-size:13px;margin-left:6px}
+label{display:block;font-size:14px;color:var(--sub);margin-top:10px}
+input[type=text],input[type=tel],textarea{width:100%;margin-top:4px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{resize:vertical;min-height:70px}
+.check{display:flex;align-items:center;gap:8px;margin-top:12px;color:var(--ink);font-size:15px}
+.check input{width:20px;height:20px}
+.err{color:var(--warn);font-size:14px;margin-top:10px;min-height:1em}
+.msg{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;margin:12px 0}
+.stack>*+*{margin-top:8px}
+.to{font-size:15px;margin-top:6px}
+.to b{font-size:17px}
+</style>
+<div class="card">
+  <div class="acct" style="margin-top:0">
+    <div><div class="sub">입금 계좌</div><strong class="acctText"></strong><div class="sub acctHolder"></div></div>
+    <button class="btn small ghost copyAcct" type="button">계좌 복사</button>
+  </div>
+</div>
+<form class="card" id="orderForm" novalidate>
+  <h2>제주 귤 10kg<small>한 상자 25,000원</small></h2>
+  <div class="qty">
+    <button type="button" class="qMinus" aria-label="한 상자 줄이기">−</button>
+    <output class="qOut">1상자</output>
+    <button type="button" class="qPlus" aria-label="한 상자 늘리기">+</button>
+    <div class="total"><div class="sub">합계</div><b class="totalOut">25,000원</b></div>
+  </div>
+
+  <h2>주문자<small>입금하고 안내 문자를 받는 분</small></h2>
+  <label>이름<input type="text" id="oName" autocomplete="name"></label>
+  <label>휴대폰 번호<input type="tel" id="oPhone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
+  <label>입금자명 (주문자와 다를 때만)<input type="text" id="payer"></label>
+
+  <h2>고객<small>귤을 받는 분</small></h2>
+  <label class="check"><input type="checkbox" id="same" checked>주문자와 받는 분이 같습니다</label>
+  <div id="rBox" hidden>
+    <label>받는 분 이름<input type="text" id="rName"></label>
+    <label>받는 분 휴대폰 번호<input type="tel" id="rPhone" inputmode="tel" placeholder="010-0000-0000"></label>
+  </div>
+  <label>배송 주소<textarea id="addr" autocomplete="street-address" placeholder="도로명 주소와 동, 호수까지 적어 주세요"></textarea></label>
+  <label>배송 메모 (선택)<input type="text" id="memo" placeholder="예: 문 앞에 놓아 주세요"></label>
+
+  <label class="check"><input type="checkbox" id="agree">주문 처리와 배송을 위해 이름, 연락처, 주소를 판매자에게 전달하고 기록하는 데 동의합니다</label>
+  <div class="err" id="formErr" role="alert"></div>
+  <button class="btn" type="submit">주문서 완성하기</button>
+  <p class="sub" style="margin:10px 0 0">입력한 정보는 이 페이지 서버에 저장되지 않고, 문자로 배송자(농장주)와 판매대행(Dr. Doryan)에게만 전달됩니다.</p>
+</form>
+<div class="card" id="doneBox" hidden>
+  <h2>주문서가 완성되었습니다</h2>
+  <p class="sub" style="margin:6px 0 0">아래 버튼을 누르면 문자 앱이 열립니다. 전송을 눌러야 주문이 접수됩니다.</p>
+  <div class="to">배송자(농장주): <b id="farmerShow"></b></div>
+  <div class="to">판매대행: <b>Dr. Doryan 010-2393-0088</b></div>
+  <p class="sub" style="margin:6px 0 0">보낸 문자는 문자 앱에 남아 주문 확인용으로 쓰실 수 있습니다. 접수 안내 문자는 확인 뒤 보내 드립니다.</p>
+  <div class="msg" id="orderMsg"></div>
+  <div class="stack">
+    <a class="btn" id="sendOrder" href="#order">농장주와 Dr. Doryan에게 주문 문자 보내기</a>
+    <button class="btn ghost" id="copyOrder" type="button">주문 내용 복사 (문자 앱이 안 열릴 때)</button>
+    <button class="btn ghost copyAcct" type="button">입금 계좌 복사</button>
+    <button class="btn ghost" id="editOrder" type="button">주문서 고치기</button>
+  </div>
+</div>
+<div class="card" id="myBox" hidden>
+  <h2>이 기기에서 작성한 주문</h2>
+  <div id="myList"></div>
+</div>
+</section>
+
+<!-- ===== 배송자, 관리자 ===== -->
+<section id="view-manage" class="narrow" hidden>
+<style>
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.sum div{background:var(--soft);border-radius:12px;padding:10px 2px;font-size:12px;color:var(--sub)}
+.sum b{display:block;font-size:18px;color:var(--ink)}
+.ord{border-top:1px solid var(--line);padding:14px 0}
+.ord:first-child{border-top:0;padding-top:4px}
+.ord-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chip.s3{color:var(--leaf)}
+.role{display:grid;grid-template-columns:64px 1fr;gap:2px 8px;font-size:14px;margin-top:8px}
+.role dt{color:var(--sub)}
+.role dd{margin:0;word-break:break-all}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ship{display:flex;gap:6px;margin-top:8px}
+.ship input{margin-top:0;padding:8px 10px;font-size:14px}
+</style>
+<div class="card">
+  <h2>주문 현황</h2>
+  <p class="sub" style="margin:4px 0 12px">이 기기에만 저장되는 장부입니다. 관리자와 배송자가 각자 기기에서 씁니다.</p>
+  <div class="sum">
+    <div><b id="sCount">0</b>주문</div>
+    <div><b id="sBox">0</b>상자</div>
+    <div><b id="sAmt">0</b>주문액(원)</div>
+    <div><b id="sTodo">0</b>발송 대기</div>
+  </div>
+</div>
+<div class="card">
+  <h2>받은 주문 문자 등록</h2>
+  <label>고객이 보낸 주문 문자를 그대로 붙여 넣으세요<textarea id="pasteBox" placeholder="[귤 주문] 으로 시작하는 문자 전체"></textarea></label>
+  <div class="err" id="pasteErr" role="alert"></div>
+  <button class="btn" id="addOrder" type="button">장부에 추가</button>
+</div>
+<div class="card">
+  <h2>주문 장부</h2>
+  <div id="ledger"></div>
+  <p class="sub" id="emptyNote">아직 등록한 주문이 없습니다.</p>
+</div>
+</section>
+
+<style>
+.foot{margin-top:28px;text-align:center;font-size:13px;color:var(--sub)}
+.foot a{color:inherit}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.bar-in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.bar b{color:var(--acc);font-size:18px}
+.bar .btn{width:auto;flex:1}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;z-index:5;max-width:90%}
+</style>
+<footer class="foot">
+  <div id="footFarm"></div>
+  <div>귤 수확 알바 및 판매대행: Dr. Doryan 010-2393-0088</div>
+  <div style="margin-top:6px"><a href="#manage">배송자, 관리자 화면</a></div>
+</footer>
+</main>
+<div class="bar" id="bar"><div class="bar-in"><div><div class="sub">제주 귤 10kg</div><b>25,000원</b></div><a class="btn" href="#order">주문하기</a></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+// ===== 설정: 실제 정보로 교체 =====
+const CFG = {
+  sample: false,
+  farm: "서귀포 표선면 귤농장",
+  farmerName: "강봉근",
+  farmerPhone: "010-2708-1583",
+  adminPhone: "010-2393-0088",
+  bank: "제주은행",
+  account: "777102147321",
+  holder: "예금주 강봉근",
+  price: 25000,
+  recordUrl: ""  // 주문 기록용 Google Apps Script 주소. 비워 두면 서버 기록을 하지 않습니다.
+};
+const PRODUCTS = [
+  { id: "10kg", name: "제주 귤 10kg 한 상자", price: 25000, href: "#product-10kg", note: "산지 직송" },
+  { id: "soon1", name: "제주 귤 5kg 한 상자", price: null, note: "준비 중" },
+  { id: "soon2", name: "선물용 상자", price: null, note: "준비 중" }
+];
+const $ = id => document.getElementById(id);
+const all = sel => Array.from(document.querySelectorAll(sel));
+const won = n => n.toLocaleString("ko-KR") + "원";
+const digits = s => String(s || "").replace(/[^0-9+]/g, "");
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+function toast(t){ const el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 2200); }
+function copy(text, okMsg){
+  const done = () => toast(okMsg || "복사했습니다");
+  const fallback = () => { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch(e){} ta.remove(); ok ? done() : toast("복사하지 못했습니다. 길게 눌러 직접 복사해 주세요"); };
+  try { navigator.clipboard.writeText(text).then(done, fallback); } catch(e){ fallback(); }
+}
+function smsUrl(nums, body){
+  const list = nums.map(digits).filter(Boolean);
+  const enc = encodeURIComponent(body);
+  const ios = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+  if (ios) return list.length > 1 ? "sms:/open?addresses=" + list.join(",") + "&body=" + enc : "sms:" + list[0] + "&body=" + enc;
+  return "sms:" + list.join(",") + "?body=" + enc;
+}
+function el(tag, attrs, kids){
+  const n = document.createElement(tag);
+  for (const k in (attrs || {})) { if (k === "text") n.textContent = attrs[k]; else if (k.slice(0, 2) === "on") n[k] = attrs[k]; else n.setAttribute(k, attrs[k]); }
+  (kids || []).forEach(c => n.appendChild(c));
+  return n;
+}
+
+// ----- 화면 전환 -----
+const VIEWS = ["home", "products", "product-10kg", "order", "manage"];
+function route(){
+  let v = location.hash.replace("#", "");
+  if (VIEWS.indexOf(v) < 0) v = "home";
+  VIEWS.forEach(n => $("view-" + n).hidden = n !== v);
+  const navKey = v === "product-10kg" ? "products" : v;
+  all(".nav a").forEach(a => a.classList.toggle("on", a.dataset.nav === navKey));
+  $("bar").hidden = v === "order" || v === "manage";
+  if (v === "manage") renderLedger();
+  try { scrollTo(0, 0); } catch(e){}
+}
+addEventListener("hashchange", route);
+
+// ----- 기본 정보 표시 -----
+$("sampleNote").hidden = !CFG.sample;
+$("farmName").textContent = CFG.farm;
+$("footFarm").textContent = CFG.farm + " / 판매자 " + CFG.farmerName + " / 문의 " + CFG.farmerPhone;
+const acctLine = CFG.bank + " " + CFG.account;
+all(".acctText").forEach(n => n.textContent = acctLine);
+all(".acctHolder").forEach(n => n.textContent = CFG.holder);
+$("farmerShow").textContent = CFG.farmerName + " " + CFG.farmerPhone;
+all(".copyAcct").forEach(b => b.onclick = () => copy(acctLine + " " + CFG.holder, "계좌번호를 복사했습니다"));
+
+// ----- 상품 목록 -----
+PRODUCTS.forEach(p => {
+  const pic = el("div", { class: "pic" });
+  pic.innerHTML = '<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="46" r="28" fill="#f58a0b"/><circle cx="31" cy="38" r="7" fill="#ffb347" opacity=".7"/><path d="M40 20c2-9 12-13 20-10-2 9-11 13-20 10z" fill="#3f7d3a"/></svg>';
+  const body = el("div", { class: "body" }, [
+    el("span", { class: "chip", text: p.note }),
+    el("h3", { text: p.name, style: "margin-top:6px;font-size:17px" }),
+    el("div", { class: p.price ? "p" : "sub", text: p.price ? won(p.price) : "가격과 판매 일정은 추후 안내" })
+  ]);
+  $("productGrid").appendChild(p.href ? el("a", { class: "pcard", href: p.href }, [pic, body]) : el("div", { class: "pcard off" }, [pic, body]));
+});
+
+// ----- 수량, 주문서 -----
+let qty = 1;
+const fields = ["oName", "oPhone", "payer", "rName", "rPhone", "addr", "memo"];
+function showQty(){ all(".qOut").forEach(n => n.textContent = qty + "상자"); all(".totalOut").forEach(n => n.textContent = won(qty * CFG.price)); }
+all(".qMinus").forEach(b => b.onclick = () => { qty = Math.max(1, qty - 1); showQty(); saveDraft(); });
+all(".qPlus").forEach(b => b.onclick = () => { qty = Math.min(99, qty + 1); showQty(); saveDraft(); });
+$("same").onchange = () => { $("rBox").hidden = $("same").checked; saveDraft(); };
+function saveDraft(){ const d = { qty, same: $("same").checked }; fields.forEach(f => d[f] = $(f).value); store.set("gyul_draft", d); }
+(function loadDraft(){
+  const d = store.get("gyul_draft", null); if (!d) return;
+  qty = Math.min(99, Math.max(1, parseInt(d.qty, 10) || 1));
+  fields.forEach(f => { if (typeof d[f] === "string") $(f).value = d[f]; });
+  $("same").checked = d.same !== false; $("rBox").hidden = $("same").checked;
+})();
+fields.forEach(f => $(f).addEventListener("input", saveDraft));
+
+function buildOrder(){
+  const v = f => $(f).value.trim();
+  const same = $("same").checked;
+  const o = { qty, oName: v("oName"), oPhone: v("oPhone"), payer: v("payer") || v("oName"),
+    rName: same ? v("oName") : v("rName"), rPhone: same ? v("oPhone") : v("rPhone"), addr: v("addr").replace(/\s*\n\s*/g, " "), memo: v("memo") };
+  if (!o.oName) return "주문자 이름을 적어 주세요.";
+  if (digits(o.oPhone).length < 9) return "주문자 휴대폰 번호를 확인해 주세요.";
+  if (!o.rName) return "받는 분 이름을 적어 주세요.";
+  if (digits(o.rPhone).length < 9) return "받는 분 휴대폰 번호를 확인해 주세요.";
+  if (o.addr.length < 8) return "배송 주소를 자세히 적어 주세요.";
+  if (!$("agree").checked) return "정보 전달과 기록에 동의해 주세요.";
+  const d = new Date(), p = n => String(n).padStart(2, "0");
+  o.id = curId || ("G" + p(d.getMonth() + 1) + p(d.getDate()) + "-" + Math.floor(1000 + Math.random() * 9000));
+  curId = o.id;
+  return o;
+}
+function orderText(o){
+  return ["[귤 주문]", "주문번호: " + o.id, "수량: 10kg " + o.qty + "상자", "금액: " + won(o.qty * CFG.price),
+    "주문자: " + o.oName, "주문자 연락처: " + o.oPhone, "입금자명: " + o.payer,
+    "받는 분: " + o.rName, "받는 분 연락처: " + o.rPhone, "주소: " + o.addr, "메모: " + (o.memo || "없음")].join("\n");
+}
+let lastText = "", curId = null;
+function recordOrder(o){
+  const at = new Date().toISOString();
+  let mine = store.get("gyul_my_orders", []);
+  if (!Array.isArray(mine)) mine = [];
+  mine = mine.filter(x => x.id !== o.id);
+  mine.unshift({ id: o.id, qty: o.qty, amount: o.qty * CFG.price, rName: o.rName, at });
+  store.set("gyul_my_orders", mine.slice(0, 30));
+  renderMine();
+  if (!CFG.recordUrl) return;
+  const rec = { id: o.id, qty: o.qty, amount: o.qty * CFG.price, oName: o.oName, oPhone: o.oPhone, payer: o.payer, rName: o.rName, rPhone: o.rPhone, addr: o.addr, memo: o.memo, at };
+  try { fetch(CFG.recordUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(rec) }).catch(() => {}); } catch(e){}
+}
+function renderMine(){
+  const mine = store.get("gyul_my_orders", []);
+  const box = $("myList"); box.textContent = "";
+  $("myBox").hidden = !Array.isArray(mine) || mine.length === 0;
+  if (!Array.isArray(mine)) return;
+  mine.forEach(m => {
+    const d = new Date(m.at);
+    const when = isNaN(d) ? "" : (d.getMonth() + 1) + "월 " + d.getDate() + "일";
+    box.appendChild(el("div", { class: "ord" }, [
+      el("strong", { text: m.id + " / 10kg " + m.qty + "상자 / " + won(m.amount) }),
+      el("div", { class: "sub", text: "받는 분 " + m.rName + (when ? " / " + when + " 작성" : "") })
+    ]));
+  });
+}
+$("orderForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const o = buildOrder();
+  if (typeof o === "string") { $("formErr").textContent = o; return; }
+  $("formErr").textContent = "";
+  lastText = orderText(o);
+  $("orderMsg").textContent = lastText;
+  recordOrder(o);
+  $("sendOrder").href = smsUrl([CFG.farmerPhone, CFG.adminPhone], lastText);
+  $("orderForm").hidden = true; $("doneBox").hidden = false;
+  try { $("doneBox").scrollIntoView({ behavior: "smooth", block: "start" }); } catch(e){}
+});
+$("copyOrder").onclick = () => copy(lastText, "주문 내용을 복사했습니다. " + CFG.farmerPhone + " 번호로 문자를 보내 주세요");
+$("editOrder").onclick = () => { $("doneBox").hidden = true; $("orderForm").hidden = false; };
+
+// ----- 장부 -----
+const STATUS = ["주문 접수", "입금 확인", "발송", "배송 완료"];
+let orders = store.get("gyul_orders", []);
+if (!Array.isArray(orders)) orders = [];
+const saveOrders = () => store.set("gyul_orders", orders);
+function parseOrder(text){
+  const map = {};
+  text.split(/\r?\n/).forEach(l => { const i = l.indexOf(":"); if (i > 0) map[l.slice(0, i).trim()] = l.slice(i + 1).trim(); });
+  const q = parseInt((map["수량"] || "").replace(/10\s*kg/i, "").replace(/[^0-9]/g, ""), 10);
+  if (!map["주문번호"] || !map["주문자"] || !map["주소"] || !q) return null;
+  return { id: map["주문번호"], qty: q, oName: map["주문자"], oPhone: map["주문자 연락처"] || "", payer: map["입금자명"] || map["주문자"],
+    rName: map["받는 분"] || map["주문자"], rPhone: map["받는 분 연락처"] || map["주문자 연락처"] || "", addr: map["주소"],
+    memo: map["메모"] === "없음" ? "" : (map["메모"] || ""), status: 0, courier: "", track: "", at: Date.now() };
+}
+$("addOrder").onclick = () => {
+  const o = parseOrder($("pasteBox").value);
+  if (!o) { $("pasteErr").textContent = "주문 문자를 인식하지 못했습니다. [귤 주문] 문자 전체를 붙여 넣어 주세요."; return; }
+  if (orders.some(x => x.id === o.id)) { $("pasteErr").textContent = "이미 등록한 주문번호입니다."; return; }
+  $("pasteErr").textContent = ""; $("pasteBox").value = "";
+  orders.unshift(o); saveOrders(); renderLedger(); toast("장부에 추가했습니다");
+};
+function notice(o, step){
+  const head = "[" + CFG.farm + "] " + o.oName + " 님, 주문번호 " + o.id;
+  if (step === 0) return head + " 주문을 접수했습니다. 귤 10kg " + o.qty + "상자, " + won(o.qty * CFG.price) + ". 입금 계좌: " + acctLine + " " + CFG.holder + ". 입금이 확인되면 발송합니다.";
+  if (step === 1) return head + " 입금을 확인했습니다. 귤 10kg " + o.qty + "상자를 곧 보내 드립니다.";
+  if (step === 2) return head + " 귤 10kg " + o.qty + "상자를 발송했습니다. 받는 분: " + o.rName + (o.courier ? ", 택배사: " + o.courier : "") + (o.track ? ", 송장번호: " + o.track : "") + ".";
+  return head + " 배송을 마쳤습니다. 무른 귤부터 먼저 드시고 서늘한 곳에 보관해 주세요. 감사합니다.";
+}
+function renderLedger(){
+  const box = $("ledger"); box.textContent = "";
+  $("emptyNote").hidden = orders.length > 0;
+  $("sCount").textContent = orders.length;
+  $("sBox").textContent = orders.reduce((a, o) => a + o.qty, 0);
+  $("sAmt").textContent = orders.reduce((a, o) => a + o.qty * CFG.price, 0).toLocaleString("ko-KR");
+  $("sTodo").textContent = orders.filter(o => o.status < 2).length;
+  orders.forEach(o => {
+    const row = (k, v) => [el("dt", { text: k }), el("dd", { text: v })];
+    const sameP = digits(o.oPhone) === digits(o.rPhone);
+    const sendBtn = (label, step) => {
+      const to = step === 2 && !sameP ? [o.oPhone, o.rPhone] : [o.oPhone];
+      const a = el("a", { class: "btn small" + (o.status >= step ? " ghost" : ""), text: label, href: smsUrl(to, notice(o, step)) });
+      a.addEventListener("click", () => { if (o.status < step) { o.status = step; saveOrders(); setTimeout(renderLedger, 400); } });
+      return a;
+    };
+    const courier = el("input", { type: "text", placeholder: "택배사", value: o.courier, "aria-label": "택배사" });
+    const track = el("input", { type: "text", placeholder: "송장번호", value: o.track, inputmode: "numeric", "aria-label": "송장번호" });
+    const actsBox = el("div", { class: "acts" });
+    const fillActs = () => {
+      actsBox.textContent = "";
+      [sendBtn("주문 접수 문자", 0), sendBtn("입금 확인 문자", 1), sendBtn("발송 문자", 2), sendBtn("배송 완료 문자", 3),
+        el("button", { class: "btn small ghost", type: "button", text: "주소 복사", onclick: () => copy(o.rName + " " + o.rPhone + " " + o.addr, "받는 분 정보를 복사했습니다") }),
+        el("button", { class: "btn small ghost", type: "button", text: "안내문 복사", onclick: () => copy(notice(o, o.status), "안내 문자를 복사했습니다") }),
+        el("button", { class: "btn small ghost", type: "button", text: "삭제", onclick: e => { if (e.target.dataset.sure) { orders = orders.filter(x => x !== o); saveOrders(); renderLedger(); } else { e.target.dataset.sure = "1"; e.target.textContent = "한 번 더 누르면 삭제"; } } })
+      ].forEach(b => actsBox.appendChild(b));
+    };
+    courier.oninput = () => { o.courier = courier.value.trim(); saveOrders(); fillActs(); };
+    track.oninput = () => { o.track = track.value.trim(); saveOrders(); fillActs(); };
+    fillActs();
+    box.appendChild(el("div", { class: "ord" }, [
+      el("div", { class: "ord-head" }, [el("strong", { text: o.id + " / 10kg " + o.qty + "상자 / " + won(o.qty * CFG.price) }), el("span", { class: "chip s" + o.status, text: STATUS[o.status] })]),
+      el("dl", { class: "role" }, [].concat(
+        row("주문자", o.oName + " " + o.oPhone + (o.payer !== o.oName ? " (입금자명 " + o.payer + ")" : "")),
+        row("고객", o.rName + " " + o.rPhone),
+        row("주소", o.addr + (o.memo ? " / 메모: " + o.memo : "")),
+        row("배송자", CFG.farm + " " + CFG.farmerName + " " + CFG.farmerPhone),
+        row("관리자", "Dr. Doryan 010-2393-0088 (판매대행)"))),
+      el("div", { class: "ship" }, [courier, track]),
+      actsBox
+    ]));
+  });
+}
+showQty(); renderMine(); route();
+</script>
+</body>
+</html>
